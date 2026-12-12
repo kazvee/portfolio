@@ -4,7 +4,6 @@ import Footer from '../components/Footer';
 import Header from '../components/Header';
 import Navbar from '../components/Navbar';
 import Projects from '../components/Projects';
-import Stats from '../components/Stats';
 import Snowfall from '../components/Snowfall';
 import Blog from '../components/Blog';
 
@@ -34,10 +33,6 @@ export default function Home() {
 
                 <section id="projects">
                     <Projects />
-                </section>
-
-                <section id="stats">
-                    <Stats />
                 </section>
 
                 <section id="blog">

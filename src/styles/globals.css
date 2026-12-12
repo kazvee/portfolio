@@ -17,8 +17,7 @@ body {
 }
 
 #about,
-#projects,
-#stats {
+#projects {
     scroll-margin-top: 120px;
 }
 
