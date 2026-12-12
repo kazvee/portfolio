@@ -14,11 +14,6 @@ const navLinks = [
     hoverTextColor: 'hover:text-pink-500',
   },
   {
-    title: 'Stats',
-    path: '#stats',
-    hoverTextColor: 'hover:text-pink-500',
-  },
-  {
     title: 'Blog',
     path: '#blog',
     hoverTextColor: 'hover:text-pink-500',
