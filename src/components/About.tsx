@@ -89,10 +89,11 @@ const About: React.FC = () => {
             Based in <span className="text-pink-500">Canada</span>, I&apos;m an
             experienced IT professional with a background in software
             development, technical writing, and customer-focused tech support.
-            Friendly and collaborative, I enjoy overcoming challenges with a
-            combination of cheerful determination, grit, and resilience gained
-            through an established work ethic. I&apos;d love to explore
-            opportunities to contribute to meaningful projects and
+            Friendly and collaborative, I enjoy overcoming challenges through a
+            mix of cheerful determination, grit, resilience, and a strong work
+            ethic. I believe that advocating for inclusivity and championing
+            diversity in tech is everyone&apos;s responsibility. I&apos;d love to
+            explore opportunities to contribute to meaningful projects and
             conversations, so please feel free to{' '}
             <a
               href="https://www.linkedin.com/in/kazvee/"
