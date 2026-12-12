@@ -1,8 +1,4 @@
-import { useState } from 'react';
-
 const Header: React.FC = () => {
-  const [isInfoSlideVisible, setIsInfoSlideVisible] = useState(false);
-
   return (
     <header className="mt-20">
       <div className="grid grid-cols-1 sm:grid-cols-12">
@@ -13,43 +9,16 @@ const Header: React.FC = () => {
               Karen!
             </span>
           </h1>
+
           <p className="text-[#B6688A] text-base mb-4 sm:text-lg lg:text-xl">
             Global Digital Citizen ~ Lifelong Learner
           </p>
+
           <p className="text-base mb-1 sm:text-lg lg:text-2xl">
             Full Stack Software Developer 👩‍💻
           </p>
 
-          <div className="max-w-lg min-h-[40px] flex flex-col justify-end text-left">
-            <p
-              className={`text-sm lg:text-xl text-pink-400 
-                ${isInfoSlideVisible
-                  ? 'opacity-100 visible translate-y-0 transition-all duration-800 ease-in'
-                  : 'opacity-0 invisible -translate-y-4 transition-all duration-150 ease-out'
-                } hidden sm:block`}
-              aria-hidden={!isInfoSlideVisible}
-            >
-              Visit my interactive chatbot to learn more about me!
-            </p>
-          </div>
-
           <div className="mb-4">
-            <a
-              href="https://kazvee.zapier.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Chat with K-Bot"
-              className="inline-block w-full sm:w-fit rounded-full mt-3 mr-4"
-            >
-              <span
-                onMouseEnter={() => setIsInfoSlideVisible(true)}
-                onMouseLeave={() => setIsInfoSlideVisible(false)}
-                className="block bg-gradient-to-br from-pink-900 to-pink-700 hover:from-pink-700 hover:to-pink-900 rounded-full px-5 py-2 text-white"
-              >
-                Chat with K-bot 🤖
-              </span>
-            </a>
-
             <a
               href="https://github.com/kazvee/"
               target="_blank"
