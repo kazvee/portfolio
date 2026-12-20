@@ -23,11 +23,11 @@ VALUES
 ),
 
 (
-    '🍔 Local Bytes',
-    'https://kazvee.github.io/localbytes/',
+    '🍔 Local Bytes v1',
+    'https://kazvee.github.io/local-bytes-v1/',
     NULL,
-    'https://github.com/kazvee/localbytes/#readme',
-    'Lightweight, responsive restaurant explorer app. Search by dish or cuisine and view recommended dishes.',
+    'https://github.com/kazvee/local-bytes-v1/#readme',
+    'The original lightweight, responsive restaurant explorer app. Search by dish or cuisine and view recommended dishes.',
     '⚙️ JavaScript, React, Vite, Fuse.js, Bootstrap, CSS, HTML',
     '/images/projects/project_18.png',
     ARRAY['View All']
