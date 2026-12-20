@@ -1,0 +1,12 @@
+# Karen V. (kazvee)
+ 
+> IT professional based in Canada with a background in software development, technical writing, testing, and customer-focused technical support.
+ 
+Karen (she/her) is a full stack software developer, working primarily with JavaScript/TypeScript, React, Next.js, Node.js, Python, and Ruby. This site is her portfolio website.
+ 
+## Primary Links
+ 
+- [Portfolio](https://kazvee.com/): Main portfolio site, featuring her background, technical skills, and project showcase.
+- [Blog](https://blog.kazvee.com/): Technical blog covering self-hosting, deployment automation, and infrastructure notes.
+- [GitHub](https://github.com/kazvee): Source code, software projects, and repositories.
+- [LinkedIn](https://www.linkedin.com/in/kazvee/): Professional profile and primary contact method.
