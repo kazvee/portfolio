@@ -21,6 +21,12 @@ const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({
     }
   };
 
+  const acceptButtonClass =
+    'inline-block w-full sm:w-fit rounded-full px-5 py-2 text-white bg-gradient-to-br from-pink-900 to-pink-700 hover:from-pink-700 hover:to-pink-900 focus:outline-none focus:ring-2 focus:ring-pink-300 focus:ring-offset-2 focus:ring-offset-[#170E1B] transition-colors';
+
+  const rejectButtonClass =
+    'inline-block w-full sm:w-fit rounded-full border border-white/40 px-5 py-2 text-white/80 bg-transparent hover:bg-white/10 hover:text-white focus:outline-none focus:ring-2 focus:ring-pink-300 focus:ring-offset-2 focus:ring-offset-[#170E1B] transition-colors';
+
   return createPortal(
     <div
       className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50"
@@ -155,21 +161,26 @@ const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({
               stored without your consent.
             </p>
 
-            <div className="mt-4 flex flex-wrap gap-3">
+            <div className="flex flex-wrap justify-end gap-3 mt-4">
               <button
                 type="button"
-                onClick={accept}
-                className="rounded bg-pink-300 px-4 py-2 font-semibold text-[#482B56] hover:bg-pink-200"
-              >
-                Accept optional tracking
-              </button>
-
-              <button
-                type="button"
-                onClick={reject}
-                className="rounded border border-pink-300 px-4 py-2 font-semibold text-white hover:bg-white/10"
+                onClick={() => {
+                  reject();
+                  onClose();
+                }}
+                className={rejectButtonClass}
               >
                 Reject optional tracking
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  accept();
+                  onClose();
+                }}
+                className={acceptButtonClass}
+              >
+                Accept optional tracking
               </button>
             </div>
           </section>
