@@ -1,5 +1,6 @@
-import ChatbotWidget from "../components/ChatbotWidget";
-import "../styles/globals.css";
+import ChatbotWidget from '../components/ChatbotWidget';
+import CookieConsentBanner from '../components/CookieConsentBanner';
+import '../styles/globals.css';
 
 export default function RootLayout({
   children,
@@ -9,7 +10,10 @@ export default function RootLayout({
   return (
     <>
       {children}
+
       <ChatbotWidget />
+
+      <CookieConsentBanner />
 
       {/* Cloudflare analytics */}
       <script
