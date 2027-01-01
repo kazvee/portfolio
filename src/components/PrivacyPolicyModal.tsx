@@ -1,5 +1,6 @@
 import React from 'react';
 import { createPortal } from 'react-dom';
+import { useConsent } from '../contexts/ConsentContext';
 
 interface PrivacyPolicyModalProps {
   isOpen: boolean;
@@ -10,6 +11,8 @@ const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({
   isOpen,
   onClose,
 }) => {
+  const { accept, reject } = useConsent();
+
   if (!isOpen) return null;
 
   const handleOverlayClick = (event: React.MouseEvent<HTMLDivElement>) => {
@@ -17,6 +20,12 @@ const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({
       onClose();
     }
   };
+
+  const acceptButtonClass =
+    'inline-block w-full sm:w-fit rounded-full px-5 py-2 text-white bg-gradient-to-br from-pink-900 to-pink-700 hover:from-pink-700 hover:to-pink-900 focus:outline-none focus:ring-2 focus:ring-pink-300 focus:ring-offset-2 focus:ring-offset-[#170E1B] transition-colors';
+
+  const rejectButtonClass =
+    'inline-block w-full sm:w-fit rounded-full border border-white/40 px-5 py-2 text-white/80 bg-transparent hover:bg-white/10 hover:text-white focus:outline-none focus:ring-2 focus:ring-pink-300 focus:ring-offset-2 focus:ring-offset-[#170E1B] transition-colors';
 
   return createPortal(
     <div
@@ -115,15 +124,16 @@ const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({
           <section className="mb-6">
             <h3 className="text-xl font-semibold mb-2">Analytics & Cookies</h3>
             <p>
-              This site uses
+              This site uses{' '}
               <a
-                href="https://umami.is/"
+                href="https://posthog.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-pink-500 hover:text-pink-600 ml-1"
+                className="text-pink-500 hover:text-pink-600"
               >
-                Umami
-              </a> and{' '}
+                PostHog
+              </a>{' '}
+              and{' '}
               <a
                 href="https://www.cloudflare.com/products/web-analytics/"
                 target="_blank"
@@ -134,13 +144,45 @@ const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({
               </a>{' '}
               to understand how visitors interact with the site and improve the user experience.
               <br />
-              <strong className="text-[#B6688A]">Umami:</strong> Runs in cookieless mode, storing no personal data.
+              <strong className="text-[#B6688A]">PostHog:</strong>{' '}
+              Optional persistent tracking is enabled only when you accept.
+              If you reject, PostHog uses cookieless measurement instead. This
+              may still process information about your visit.
               <br />
-              <strong className="text-[#B6688A]">Cloudflare Web Analytics:</strong> Collects pageviews, referrers, and general location. Operates in cookieless mode and stores no personal information.
+              <strong className="text-[#B6688A]">
+                Cloudflare Web Analytics:
+              </strong>{' '}
+              Collects pageviews, referrers, and general location. Operates in
+              cookieless mode and stores no personal information.
               <br />
               <br />
-              Essential cookies may still be used for security and functionality (like hCaptcha), but no personal information is stored without your consent.
+              Essential cookies may still be used for security and
+              functionality (like hCaptcha), but no personal information is
+              stored without your consent.
             </p>
+
+            <div className="flex flex-wrap justify-end gap-3 mt-4">
+              <button
+                type="button"
+                onClick={() => {
+                  reject();
+                  onClose();
+                }}
+                className={rejectButtonClass}
+              >
+                Reject optional tracking
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  accept();
+                  onClose();
+                }}
+                className={acceptButtonClass}
+              >
+                Accept optional tracking
+              </button>
+            </div>
           </section>
         </main>
       </div>
@@ -150,4 +192,3 @@ const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({
 };
 
 export default PrivacyPolicyModal;
-
