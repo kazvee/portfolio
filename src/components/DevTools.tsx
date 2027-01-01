@@ -22,14 +22,27 @@ export default function DevTools() {
             const isCtrlShiftI =
                 e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'i'
 
-            if (isF12 || isCtrlShiftI) {
-                e.preventDefault()
+            const isMetaShiftI =
+                e.metaKey && e.altKey && e.key.toLowerCase() === 'i'
+
+            if (isF12 || isCtrlShiftI || isMetaShiftI) {
+                e.preventDefault() // Comment out to allow browser DevTools too.
                 toggle()
             }
         }
 
+        const onContextMenu = (e: MouseEvent) => {
+            e.preventDefault() // Comment out to allow the normal right-click menu.
+            toggle()
+        }
+
         window.addEventListener('keydown', onKeyDown)
-        return () => window.removeEventListener('keydown', onKeyDown)
+        window.addEventListener('contextmenu', onContextMenu)
+
+        return () => {
+            window.removeEventListener('keydown', onKeyDown)
+            window.removeEventListener('contextmenu', onContextMenu)
+        }
     }, [])
 
     useEffect(() => {
@@ -58,7 +71,9 @@ export default function DevTools() {
 
     return (
         <div
-            className={`fixed top-5 right-5 z-[9999] transition-all duration-300 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2'
+            className={`fixed top-5 right-5 z-[9999] transition-all duration-300 ${visible
+                ? 'opacity-100 translate-y-0'
+                : 'opacity-0 -translate-y-2'
                 }`}
         >
             <div className="w-52 rounded-3xl bg-gradient-to-br from-fuchsia-950 to-pink-700 p-4 text-white shadow-2xl">
