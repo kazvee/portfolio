@@ -1,11 +1,17 @@
 import {
     createContext,
     useContext,
+    useEffect,
+    useRef,
     useState,
     type ReactNode,
 } from 'react';
 
-import posthog from '../lib/posthog';
+import {
+    getExplicitConsentStatus,
+    optInCapturing,
+    optOutCapturing,
+} from '../lib/posthog';
 
 export type ConsentStatus = 'pending' | 'granted' | 'denied';
 
@@ -19,31 +25,44 @@ const ConsentContext = createContext<ConsentContextValue | undefined>(
     undefined
 );
 
-function getInitialConsent(): ConsentStatus {
-    if (!import.meta.env.VITE_POSTHOG_PROJECT_TOKEN) {
-        return 'pending';
-    }
-
-    return posthog.get_explicit_consent_status();
-}
-
 export function ConsentProvider({ children }: { children: ReactNode }) {
-    const [status, setStatus] = useState<ConsentStatus>(getInitialConsent);
+    const [status, setStatus] = useState<ConsentStatus>('pending');
+    const hasUserDecision = useRef(false);
+
+    useEffect(() => {
+        let isMounted = true;
+
+        getExplicitConsentStatus()
+            .then((consentStatus) => {
+                if (isMounted && !hasUserDecision.current) {
+                    setStatus(consentStatus);
+                }
+            })
+            .catch((error) => {
+                console.error('[PostHog] Failed to read consent status:', error);
+            });
+
+        return () => {
+            isMounted = false;
+        };
+    }, []);
 
     const accept = () => {
-        if (import.meta.env.VITE_POSTHOG_PROJECT_TOKEN) {
-            posthog.opt_in_capturing();
-        }
-
+        hasUserDecision.current = true;
         setStatus('granted');
+
+        void optInCapturing().catch((error) => {
+            console.error('[PostHog] Failed to enable capturing:', error);
+        });
     };
 
     const reject = () => {
-        if (import.meta.env.VITE_POSTHOG_PROJECT_TOKEN) {
-            posthog.opt_out_capturing();
-        }
-
+        hasUserDecision.current = true;
         setStatus('denied');
+
+        void optOutCapturing().catch((error) => {
+            console.error('[PostHog] Failed to disable capturing:', error);
+        });
     };
 
     return (
