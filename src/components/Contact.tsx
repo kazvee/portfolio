@@ -89,7 +89,7 @@ const Contact: React.FC = () => {
   };
 
   return (
-    <section className="p-4 md:pt-32" id="contact">
+    <section className="p-4 md:pt-32">
       <h2 className="text-center text-4xl font-bold text-white mb-4">
         Contact Me
       </h2>
@@ -208,11 +208,10 @@ const Contact: React.FC = () => {
           <div
             role="alert"
             aria-live="polite"
-            className={`mt-4 text-center text-xl ${
-              status === 'Message sent successfully! ✅'
+            className={`mt-4 text-center text-xl ${status === 'Message sent successfully! ✅'
                 ? 'text-green-500'
                 : 'text-red-500'
-            }`}
+              }`}
           >
             {status}
           </div>
